@@ -1,0 +1,226 @@
+/* Genel Stiller */
+body {
+    font-family: 'San Francisco', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: #f2f2f7; /* iOS açık arka plan rengi */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 400px; /* Daha belirgin ve odaklanmış */
+    background-color: #ffffff; /* Beyaz kart arka planı */
+    border-radius: 15px; /* Yumuşak köşeler */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Hafif gölge */
+    overflow: hidden; /* İçerik taşmasını engelle */
+    display: flex; /* İçerik ortalamak için */
+    flex-direction: column; /* İçerikleri dikey sırala */
+}
+
+/* Ekran Yönetimi */
+.screen {
+    display: none;
+    padding: 20px;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Başlangıç Ekranı */
+#button-box {
+    text-align: center;
+}
+
+.btn-start {
+    background-color: #007aff; /* iOS Mavi */
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-start:hover {
+    background-color: #005bb5; /* Daha koyu mavi hover */
+}
+
+/* Quiz Ekranı */
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e5ea; /* İnce ayırıcı çizgi */
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    position: relative; /* time-line için */
+}
+
+.quiz-header .title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.timer {
+    display: flex;
+    align-items: center;
+    background-color: #e5e5ea; /* Açık gri arka plan */
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.time-text {
+    margin-right: 5px;
+}
+
+.time-second {
+    background-color: #ff3b30; /* iOS Kırmızı */
+    color: white;
+    border-radius: 5px;
+    padding: 2px 6px;
+    min-width: 25px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.time-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background-color: #34c759; /* iOS Yeşil */
+    width: 100%; /* Başlangıçta tam genişlik */
+    transition: width linear; /* width üzerinde geçiş */
+}
+
+.quiz-body {
+    margin-bottom: 20px;
+}
+
+.question-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.option-list .option {
+    border: 1px solid #d1d1d6; /* Hafif kenarlık */
+    border-radius: 10px; /* Yumuşak köşeler */
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    justify-content: space-between; /* İkonu sağa yasla */
+    align-items: center;
+    background-color: #f9f9f9; /* Hafif gri arka plan */
+}
+
+.option-list .option:hover:not(.disabled) {
+    background-color: #e5e5ea; /* Hover'da açık gri */
+    border-color: #c7c7cc;
+}
+
+.option-list .option.correct {
+    background-color: #d4edda; /* Yeşil arka plan */
+    border-color: #28a745; /* Yeşil kenarlık */
+    color: #155724; /* Koyu yeşil yazı */
+}
+
+.option-list .option.incorrect {
+    background-color: #f8d7da; /* Kırmızı arka plan */
+    border-color: #dc3545; /* Kırmızı kenarlık */
+    color: #721c24; /* Koyu kırmızı yazı */
+}
+
+.option-list .option.disabled {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e5e5ea; /* İnce ayırıcı çizgi */
+    padding-top: 15px;
+}
+
+.question-index .badge { /* Mevcut badge stilini geçersiz kıl */
+    background-color: #007aff; /* iOS Mavi */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: normal;
+}
+
+
+.btn-next {
+    background-color: #007aff; /* iOS Mavi */
+    color: white;
+    border: none;
+    width: 40px; /* Kare buton */
+    height: 40px; /* Kare buton */
+    border-radius: 50%; /* Tamamen yuvarlak */
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+    opacity: 0; /* Başlangıçta gizli */
+    transform: scale(0.8); /* Başlangıçta küçük */
+}
+
+.btn-next.show {
+   opacity: 1;
+   transform: scale(1); /* Göründüğünde normal boyut */
+}
+
+.btn-next:hover:not(.disabled) {
+    background-color: #005bb5;
+}
+
+/* Skor Ekranı */
+#score-box {
+    text-align: center;
+}
+
+#score-box i {
+    font-size: 6rem; /* Daha büyük ikon */
+    color: #ff9500; /* iOS Turuncu (Kupa rengi) */
+    margin-bottom: 20px;
+}
+
+.score-text {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.score-buttons button {
+    background-color: #007aff; /* iOS Mavi */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin: 0 5px; /* Butonlar arasına boşluk */
+}
+
+.score-buttons button:hover {
+    background-color: #005bb5;
+}
